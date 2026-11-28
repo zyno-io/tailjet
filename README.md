@@ -19,7 +19,7 @@ process reached NATS” without adding NATS concerns to application code.
    Tailjet falls back to a file/position checkpoint.
 4. Insert row events are buffered until the transaction's `XID`/`COMMIT` event.
 5. Tailjet synchronously publishes each message and waits for a JetStream
-   persistence acknowledgement.
+   persistence acknowledgment.
 6. It deletes acknowledged rows. Failed rows are retained with their attempt
    count, last attempt time, and last error.
 7. Row cleanup/failure metadata and the transaction checkpoint are committed
@@ -279,7 +279,7 @@ All configuration is via environment variables.
 | `TAILJET_NATS_TLS_CA` | empty | NATS CA PEM path |
 | `TAILJET_NATS_TLS_CERT` / `_KEY` | empty | NATS client certificate paths |
 | `TAILJET_NATS_EXPECTED_STREAM` | empty | Assert the destination stream |
-| `TAILJET_PUBLISH_TIMEOUT` | `10s` | Per-message acknowledgement timeout |
+| `TAILJET_PUBLISH_TIMEOUT` | `10s` | Per-message acknowledgment timeout |
 | `TAILJET_CHECKPOINT_INTERVAL` | `5s` | Checkpoint interval without messages |
 | `TAILJET_RECOVERY_RETRY_INTERVAL` | `5s` | MySQL preparation and CDC recovery retry interval |
 | `TAILJET_SNAPSHOT_BATCH_SIZE` | `500` | Rows per startup snapshot batch |
@@ -336,7 +336,7 @@ external condition, then trigger a retry.
 - Size MySQL binlog retention and the JetStream duplicate window for the longest
   credible outage, and keep downstream consumers idempotent.
 - Grant the NATS account publish access only to owned subjects and subscribe
-  access to its generated inboxes so it can receive publish acknowledgements.
+  access to its generated inboxes so it can receive publish acknowledgments.
 - Alert on `tailjet_ready == 0`, absence of a leader, increasing
   `tailjet_publish_errors_total`, and `tailjet_failed_rows > 0`.
 - Run only one Tailjet deployment per outbox table. Standby replicas provide
